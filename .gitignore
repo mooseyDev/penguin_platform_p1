@@ -1,0 +1,21 @@
+# Secrets:
+.env
+*.pem
+
+# Python environment/caches:
+.venv/
+__pycache__/
+
+# Generated tools:
+mlruns/
+transform/target/
+transform/logs
+
+# Pi data:
+landing/
+
+# Mac finder config
+.DS_Store
+
+# Notetaking
+LEDGER.md
