@@ -1,0 +1,22 @@
+import argparse
+
+parser = argparse.ArgumentParser(description="Penguin platform: one entry point for both machines.")
+sub = parser.add_subparsers(dest="command", required=True)
+
+# The VM's commands
+sub.add_parser("serve", help="[vm] run the HTTPS API (B1)")
+sub.add_parser("generate", help="[vm] write a batch of synthetic penguins (B2)")
+sub.add_parser("send", help="post a batch to /ingest (B3)")
+
+# The Mac's commands
+sub.add_parser("extract", help="[mac] load new batches into raw (C2)")
+sub.add_parser("train", help="[mac] train and log to MLflow (E1)")
+sub.add_parser("deploy", help="[mac] send the champion to the VM (E3)")
+sub.add_parser("score", help="[mac] impute missing sex via /predict (E4)")
+sub.add_parser("pipeline", help="[mac] run every step in order (F1)")
+sub.add_parser("digest", help="[mac] email the morning summary (F4)")
+sub.add_parser("monitor", help="[mac] drift and real accuracy (G1)")
+sub.add_parser("rollback", help="[mac] restore the previous champion (G3)")
+
+args = parser.parse_args()
+print(f"{args.command}: not built yet")

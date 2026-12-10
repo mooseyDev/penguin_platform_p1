@@ -1,0 +1,22 @@
+import os
+from pathlib import Path
+
+from dotenv import load_dotenv
+
+ROOT = Path(__file__).resolve().parent
+load_dotenv(ROOT / ".env")
+
+VM_HOST = "penguin-vm.local"
+VM_PORT = 8443
+VM_URL = f"https://{VM_HOST}:{VM_PORT}"
+
+# Paths
+DATA_DIR = ROOT / "data"
+LANDING_DIR = ROOT / "landing"
+
+# Decisions from the design doc
+LABEL_DELAY_DAYS = 3
+NO_BATCH_ALERT_HOURS = 3
+
+# Secrets: None if missing from .env, so failures show up where they're used
+PENGUIN_API_KEY = os.getenv("PENGUIN_API_KEY")

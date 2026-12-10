@@ -1,0 +1,8 @@
+-r requirements-vm.txt
+psycopg[binary]==3.3.9
+dbt-postgres==1.11.0
+mlflow==3.18.0
+evidently==0.7.23
+seaborn==0.13.2
+pytest==9.2.0
+ruff==0.17.6
