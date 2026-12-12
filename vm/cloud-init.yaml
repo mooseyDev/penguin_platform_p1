@@ -1,0 +1,15 @@
+#cloud-config
+users:
+  - default
+  - name: penguin
+    groups: [sudo]
+    shell: /bin/bash
+    sudo: "ALL=(ALL) NOPASSWD:ALL"
+    ssh_authorized_keys:
+      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBvLQ99LHpuXkaZjyF3XVLPDjYmkWtWfvWExr2K7PNJe moosey.dev@proton.me
+ssh_pwauth: false
+package_update: true
+packages:
+  - git
+  - python3-venv
+  - ufw

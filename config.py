@@ -6,7 +6,7 @@ from dotenv import load_dotenv
 ROOT = Path(__file__).resolve().parent
 load_dotenv(ROOT / ".env")
 
-VM_HOST = "penguin-vm.local"
+VM_HOST = "192.168.252.3"
 VM_PORT = 8443
 VM_URL = f"https://{VM_HOST}:{VM_PORT}"
 
