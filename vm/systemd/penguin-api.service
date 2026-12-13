@@ -1,0 +1,16 @@
+[Unit]
+Description=Penguin platform API
+# Wait for a real network, or uvicorn may start before the VM has its IP
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=penguin
+WorkingDirectory=/home/penguin/penguin_platform_p1
+# The venv's own python, because systemd never runs `source .venv/bin/activate`
+ExecStart=/home/penguin/penguin_platform_p1/.venv/bin/python main.py serve
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

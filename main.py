@@ -19,4 +19,14 @@ sub.add_parser("monitor", help="[mac] drift and real accuracy (G1)")
 sub.add_parser("rollback", help="[mac] restore the previous champion (G3)")
 
 args = parser.parse_args()
-print(f"{args.command}: not built yet")
+
+if args.command == "serve":
+    # Imported here so Mac-only commands never load the server
+    import uvicorn
+    import config
+    from vm.api import app
+
+    uvicorn.run(app, host="0.0.0.0", port=config.VM_PORT,
+                ssl_certfile=config.CERT_FILE, ssl_keyfile=config.KEY_FILE)
+else:
+    print(f"{args.command}: not built yet")
