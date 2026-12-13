@@ -13,6 +13,9 @@ VM_URL = f"https://{VM_HOST}:{VM_PORT}"
 # Paths
 DATA_DIR = ROOT / "data"
 LANDING_DIR = ROOT / "landing"
+CERT_DIR = Path.home() / "certs"
+CERT_FILE = CERT_DIR / "cert.pem"
+KEY_FILE = CERT_DIR / "key.pem"
 
 # Decisions from the design doc
 LABEL_DELAY_DAYS = 3
