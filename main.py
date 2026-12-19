@@ -8,6 +8,7 @@ sub.add_parser("serve", help="[vm] run the HTTPS API (B1)")
 
 gen = sub.add_parser("generate", help="[vm] write a batch of synthetic penguins (B2)")
 gen.add_argument("--seed", type=int, required=True)
+gen.add_argument("--drift", action="store_true")
 sub.add_parser("send", help="post a batch to /ingest (B3)")
 
 
@@ -40,7 +41,7 @@ elif args.command == "split":
 
 elif args.command == "generate":
     from vm.generator import generate
-    generate(args.seed)
+    generate(args.seed, drift=args.drift)
 
 else:
     print(f"{args.command}: not built yet") 
