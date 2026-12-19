@@ -18,6 +18,7 @@ CERT_FILE = CERT_DIR / "cert.pem"
 KEY_FILE = CERT_DIR / "key.pem"
 SEED_FILE = DATA_DIR / "seed.csv"
 POOL_FILE = DATA_DIR / "pool.csv"
+OUTBOX_DIR = ROOT / "outbox"
 
 # Decisions from the design doc
 LABEL_DELAY_DAYS = 3

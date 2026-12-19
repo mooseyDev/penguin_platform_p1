@@ -13,6 +13,7 @@ transform/logs
 
 # Pi data:
 landing/
+outbox/
 
 # Mac finder config
 .DS_Store

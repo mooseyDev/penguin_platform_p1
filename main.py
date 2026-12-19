@@ -5,8 +5,11 @@ sub = parser.add_subparsers(dest="command", required=True)
 
 # The VM's commands
 sub.add_parser("serve", help="[vm] run the HTTPS API (B1)")
-sub.add_parser("generate", help="[vm] write a batch of synthetic penguins (B2)")
+
+gen = sub.add_parser("generate", help="[vm] write a batch of synthetic penguins (B2)")
+gen.add_argument("--seed", type=int, required=True)
 sub.add_parser("send", help="post a batch to /ingest (B3)")
+
 
 # The Mac's commands
 sub.add_parser("extract", help="[mac] load new batches into raw (C2)")
@@ -34,6 +37,10 @@ if args.command == "serve":
 elif args.command == "split":
     from vm.generator import split
     split()
+
+elif args.command == "generate":
+    from vm.generator import generate
+    generate(args.seed)
 
 else:
     print(f"{args.command}: not built yet") 
