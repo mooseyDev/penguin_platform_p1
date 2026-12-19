@@ -23,11 +23,11 @@ def split():
 
 def generate(seed, n=20):
     # Create some RNG for the random_state
-    rng = np.random.defaul_rng(seed)
+    rng = np.random.default_rng(seed)
     pool = pd.read_csv(config.POOL_FILE)
 
     # Create batches with batch ids
-    batch = pool.sample(n=n, replace=Ture, random_state=rng).reset_index(drop=True)
+    batch = pool.sample(n=n, replace=True, random_state=rng).reset_index(drop=True)
     batch_id = f"gen-{seed}"
     batch.insert(0, "record_id", [f"{batch_id} - {i:03d}" for i in range(n)])
 
