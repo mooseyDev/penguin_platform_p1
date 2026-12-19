@@ -1,7 +1,7 @@
 from sklearn.model_selection import train_test_split
 import config
 import json
-import numby as np
+import numpy as np
 import pandas as pd
 
 def split():
