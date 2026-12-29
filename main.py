@@ -9,7 +9,8 @@ sub.add_parser("serve", help="[vm] run the HTTPS API (B1)")
 gen = sub.add_parser("generate", help="[vm] write a batch of synthetic penguins (B2)")
 gen.add_argument("--seed", type=int, required=True)
 gen.add_argument("--drift", action="store_true")
-sub.add_parser("send", help="post a batch to /ingest (B3)")
+send = sub.add_parser("send", help="[mac] post a batch file to /ingest (B3)")
+send.add_argument("path")
 
 
 # The Mac's commands
@@ -42,6 +43,19 @@ elif args.command == "split":
 elif args.command == "generate":
     from vm.generator import generate
     generate(args.seed, drift=args.drift)
+
+elif args.command == "send":
+    import json
+    import ssl
+    import httpx
+    import config
+
+    batch = json.loads(open(args.path).read())
+    ctx = ssl.create_default_context(cafile=config.CA_FILE)
+    r = httpx.post(f"{config.VM_URL}/ingest", json=batch,
+                   headers={"x-api-key": config.PENGUIN_API_KEY}, verify=ctx)
+    print(r.status_code)
+    print(json.dumps(r.json(), indent=2))
 
 else:
     print(f"{args.command}: not built yet") 
