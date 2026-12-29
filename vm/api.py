@@ -7,8 +7,14 @@ import config
 from schemas import Batch, Penguin
 from vm.landing import save_batch
 
+from vm.landing import read_batches, save_batch
+
 app = FastAPI(title="penguin service")
 
+def require_key(x_api_key):
+    # An unset key in .env must lock everyone out, not let a missing header match it
+    if not config.PENGUIN_API_KEY or not x_api_key or not secrets.compare_digest(x_api_key, config.PENGUIN_API_KEY):
+        raise HTTPException(status_code=401, detail="missing or wrong API key")
 
 @app.get("/health")
 def health():
@@ -17,9 +23,8 @@ def health():
 
 @app.post("/ingest")
 def ingest(batch: Batch, x_api_key: str | None = Header(default=None)):
-    # An unset key in .env must lock everyone out, not let a missing header match it
-    if not config.PENGUIN_API_KEY or not x_api_key or not secrets.compare_digest(x_api_key, config.PENGUIN_API_KEY):
-        raise HTTPException(status_code=401, detail="missing or wrong API key")
+    
+    require_key(x_api_key)
 
     results = []
     for row in batch.rows:
@@ -41,3 +46,8 @@ def ingest(batch: Batch, x_api_key: str | None = Header(default=None)):
         "rejected": sum(not r["valid"] for r in results),
         "rows": [{k: r[k] for k in ("record_id", "valid", "errors")} for r in results],
     }
+
+@app.get("/batches")
+def batches(after: int = 0, x_api_key: str | None = Header(default=None)):
+    require_key(x_api_key)
+    return read_batches(after)

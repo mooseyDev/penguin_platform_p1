@@ -35,3 +35,14 @@ def save_batch(batch_id, results):
             f.write(json.dumps(stamp | {"rows": len(results)}) + "\n")
 
         return seq, False
+
+def read_batches(after):
+    # Under the lock, so a reader never sees an index line that is half written
+    with _lock:
+        batches = []
+        for entry in read_index():
+            if entry["seq"] > after:
+                with (config.LANDING_DIR / f"{entry['seq']:06d}.jsonl").open() as f:
+                    # The row list replaces the index's row count
+                    batches.append(entry | {"rows": [json.loads(line) for line in f]})
+        return batches
